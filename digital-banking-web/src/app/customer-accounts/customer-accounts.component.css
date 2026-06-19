@@ -1,0 +1,31 @@
+.rounded-16 {
+  border-radius: 16px !important;
+}
+
+.header-section h2 {
+  font-weight: 700;
+  color: #1b224a;
+}
+
+.card-header {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 18px 24px;
+}
+
+.table th {
+  font-weight: 600;
+  color: #6c757d;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #495057;
+}
+
+.form-control, .form-select {
+  border-radius: 8px;
+  padding: 10px 12px;
+}

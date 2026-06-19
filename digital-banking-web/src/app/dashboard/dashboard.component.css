@@ -1,0 +1,160 @@
+/* ===== DASHBOARD - THÈME NOIR PUR ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:host {
+  display: block;
+  background: #000000;
+}
+
+.dashboard-container {
+  font-family: 'Inter', sans-serif;
+  background: #000000;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* ===== HEADER ===== */
+.dashboard-header {
+  background: #111111;
+  border: 1px solid #222222;
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+}
+
+.dashboard-header h2 {
+  font-weight: 800;
+  font-size: 1.8rem;
+  background: linear-gradient(90deg, #c084fc, #f472b6, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 4px 0;
+}
+
+.dashboard-header p {
+  color: #555555;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ===== STAT CARDS ===== */
+.stat-card {
+  border: 1px solid #222222;
+  border-radius: 20px;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+  cursor: default;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.stat-icon {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 2.4rem;
+  opacity: 0.20;
+}
+
+.card-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  opacity: 0.80;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.card-value {
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* ===== CARD GRADIENTS ===== */
+.card-gradient-1 {
+  background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+  box-shadow: 0 8px 32px rgba(109, 40, 217, 0.45);
+}
+
+.card-gradient-2 {
+  background: linear-gradient(135deg, #0e7490 0%, #06b6d4 100%);
+  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.40);
+}
+
+.card-gradient-3 {
+  background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+  box-shadow: 0 8px 32px rgba(245, 158, 11, 0.40);
+}
+
+.card-gradient-4 {
+  background: linear-gradient(135deg, #9f1239 0%, #f43f5e 100%);
+  box-shadow: 0 8px 32px rgba(244, 63, 94, 0.40);
+}
+
+/* ===== CHART CARDS ===== */
+.chart-card {
+  border: 1px solid #222222 !important;
+  border-radius: 20px !important;
+  background: #0d0d0d !important;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.chart-card:hover {
+  border-color: #333333 !important;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.8) !important;
+}
+
+.chart-card .card-header {
+  background: #111111 !important;
+  border-bottom: 1px solid #1e1e1e !important;
+  padding: 18px 24px;
+  border-top-left-radius: 20px !important;
+  border-top-right-radius: 20px !important;
+}
+
+.chart-card .card-header h5 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e5e7eb !important;
+  margin: 0;
+}
+
+.chart-card .card-body {
+  background: transparent !important;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+/* ===== LOADING & ERROR ===== */
+.text-center .spinner-border {
+  color: #8b5cf6 !important;
+  width: 3rem;
+  height: 3rem;
+}
+
+.alert-danger {
+  background: rgba(244, 63, 94, 0.10) !important;
+  border: 1px solid rgba(244, 63, 94, 0.30) !important;
+  color: #fda4af !important;
+  border-radius: 12px;
+}

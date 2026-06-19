@@ -1,0 +1,96 @@
+<div class="container mt-4">
+  <div class="header-section mb-4" *ngIf="customer">
+    <h2><i class="bi bi-wallet2 text-primary"></i> Accounts for {{ customer.name }}</h2>
+    <p class="text-muted"><i class="bi bi-envelope"></i> {{ customer.email }}</p>
+  </div>
+
+  <div class="row">
+    <!-- Accounts List Card -->
+    <div class="col-md-7 mb-4">
+      <div class="card shadow-sm border-0 rounded-16">
+        <div class="card-header bg-white font-weight-bold">
+          <h5 class="mb-0"><i class="bi bi-list-task me-2 text-primary"></i> Existing Accounts</h5>
+        </div>
+        <div class="card-body">
+          <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+            {{ errorMessage }}
+          </div>
+
+          <div *ngIf="accounts.length === 0" class="text-center py-4 text-muted">
+            <i class="bi bi-info-circle fs-3 d-block mb-2 text-warning"></i>
+            No accounts found for this customer.
+          </div>
+
+          <table class="table table-hover align-middle" *ngIf="accounts.length > 0">
+            <thead>
+              <tr>
+                <th>Account ID</th>
+                <th>Type</th>
+                <th>Balance</th>
+                <th>Created By</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let acc of accounts">
+                <td><code class="text-dark">{{ acc.id | slice:0:8 }}...</code></td>
+                <td>
+                  <span class="badge" [class.bg-primary]="acc.type === 'CurrentBankAccountDTO'" [class.bg-info]="acc.type === 'SavingBankAccountDTO'">
+                    {{ acc.type === 'CurrentBankAccountDTO' ? 'Current' : 'Saving' }}
+                  </span>
+                </td>
+                <td class="font-weight-bold text-success">{{ acc.balance | currency:'EUR':'symbol' }}</td>
+                <td><span class="text-muted"><i class="bi bi-person"></i> {{ acc.createdBy || 'system' }}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Account Form Card -->
+    <div class="col-md-5 mb-4">
+      <div class="card shadow-sm border-0 rounded-16">
+        <div class="card-header bg-white font-weight-bold">
+          <h5 class="mb-0"><i class="bi bi-plus-circle me-2 text-success"></i> Open New Account</h5>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="accountForm" (ngSubmit)="handleCreateAccount()">
+            <div class="form-group mb-3">
+              <label for="accountType" class="form-label">Account Type</label>
+              <select id="accountType" formControlName="accountType" class="form-select">
+                <option value="CURRENT">Current Account</option>
+                <option value="SAVING">Saving Account</option>
+              </select>
+            </div>
+
+            <div class="form-group mb-3">
+              <label for="balance" class="form-label">Initial Balance (€)</label>
+              <input type="number" id="balance" formControlName="balance" class="form-control" placeholder="Enter initial balance">
+            </div>
+
+            <!-- Overdraft for Current -->
+            <div class="form-group mb-3" *ngIf="accountForm.get('accountType')?.value === 'CURRENT'">
+              <label for="overDraft" class="form-label">Overdraft Limit (€)</label>
+              <input type="number" id="overDraft" formControlName="overDraft" class="form-control" placeholder="Enter overdraft limit">
+            </div>
+
+            <!-- Interest Rate for Saving -->
+            <div class="form-group mb-3" *ngIf="accountForm.get('accountType')?.value === 'SAVING'">
+              <label for="interestRate" class="form-label">Interest Rate (%)</label>
+              <input type="number" id="interestRate" formControlName="interestRate" class="form-control" placeholder="Enter interest rate">
+            </div>
+
+            <div *ngIf="successMessage" class="alert alert-success py-2 mb-3" role="alert">
+              <i class="bi bi-check-circle-fill me-2"></i> {{ successMessage }}
+            </div>
+
+            <button type="submit" [disabled]="accountForm.invalid || loading" class="btn btn-primary w-100 py-2 font-weight-bold">
+              <span *ngIf="!loading">Open Account</span>
+              <span *ngIf="loading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

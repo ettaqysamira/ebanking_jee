@@ -1,0 +1,84 @@
+<div class="dashboard-container">
+  <div class="dashboard-header mb-4">
+    <h2><i class="bi bi-speedometer2"></i> Administrative Dashboard</h2>
+    <p>Real-time banking metrics &amp; analytics</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="row mb-4" *ngIf="stats">
+    <div class="col-md-3 mb-3">
+      <div class="card stat-card card-gradient-1">
+        <div class="card-body">
+          <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+          <h5 class="card-title">Total Customers</h5>
+          <h2 class="card-value">{{ stats.totalCustomers }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card stat-card card-gradient-2">
+        <div class="card-body">
+          <div class="stat-icon"><i class="bi bi-wallet2"></i></div>
+          <h5 class="card-title">Total Accounts</h5>
+          <h2 class="card-value">{{ stats.totalAccounts }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card stat-card card-gradient-3">
+        <div class="card-body">
+          <div class="stat-icon"><i class="bi bi-cash-stack"></i></div>
+          <h5 class="card-title">Total Balance</h5>
+          <h2 class="card-value">{{ stats.totalBalance | currency:'EUR':'symbol':'1.0-0' }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card stat-card card-gradient-4">
+        <div class="card-body">
+          <div class="stat-icon"><i class="bi bi-activity"></i></div>
+          <h5 class="card-title">Total Operations</h5>
+          <h2 class="card-value">{{ stats.debitCount + stats.creditCount }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading dashboard data...</span>
+    </div>
+  </div>
+
+  <!-- Error Banner -->
+  <div *ngIf="error" class="alert alert-danger" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    Failed to load dashboard metrics. Ensure you are signed in and the server is running.
+  </div>
+
+  <!-- Charts Row -->
+  <div class="row" *ngIf="stats && !loading">
+    <div class="col-md-6 mb-4">
+      <div class="card chart-card">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-pie-chart-fill me-2 text-primary"></i> Accounts Distribution</h5>
+        </div>
+        <div class="card-body chart-wrapper">
+          <canvas id="accountsChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card chart-card">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-bar-chart-line-fill me-2 text-success"></i> Credit vs Debit Volumes</h5>
+        </div>
+        <div class="card-body chart-wrapper">
+          <canvas id="operationsChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

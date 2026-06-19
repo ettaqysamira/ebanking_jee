@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100vh;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #f5f6fa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.login-card {
+  width: 400px;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.brand-icon {
+  font-size: 2.5rem;
+  color: #0d6efd;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.login-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 5px;
+}
+
+.login-header p {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.login-form label {
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: #495057;
+  margin-bottom: 5px;
+}
+
+.input-icon-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #adb5bd;
+  font-size: 1rem;
+}
+
+.login-form .form-control {
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  padding: 10px 12px 10px 38px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.login-form .form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+  outline: none;
+}
+
+.error-banner {
+  background: #f8d7da;
+  border: 1px solid #f1aeb5;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: #842029;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  background: #0d6efd;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #ffffff;
+  transition: background 0.2s ease;
+  cursor: pointer;
+}
+
+.login-btn:hover:not([disabled]) {
+  background: #0b5ed7;
+}
+
+.login-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #dee2e6;
+  padding-top: 15px;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+.login-footer strong {
+  color: #0d6efd;
+}

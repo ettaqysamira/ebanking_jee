@@ -1,0 +1,71 @@
+<div class="container mt-2">
+  <ng-container *ngIf="customers | async as listCustomers; else failureOrLading">
+    <div class="card">
+      <div class="card-header">Customers</div>
+      <div class="card-body">
+        <div *ngIf="searchFormGroup">
+          <form [formGroup]="searchFormGroup" (ngSubmit)="handleSearchCustomers()">
+            <div class="input-group">
+              <label class="input-group-text">Keyword :</label>
+              <input type="text" formControlName="keyword" class="form-control">
+              <button class="btn btn-info">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+        <table class="table">
+          <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Actions</th><th>Admin</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let c of listCustomers">
+            <td>{{c.id}}</td>
+            <td>
+              <span *ngIf="editingCustomerId !== c.id">{{c.name}}</span>
+              <input *ngIf="editingCustomerId === c.id" type="text" [(ngModel)]="editCustomerData.name" class="form-control form-control-sm">
+            </td>
+            <td>
+              <span *ngIf="editingCustomerId !== c.id">{{c.email}}</span>
+              <input *ngIf="editingCustomerId === c.id" type="email" [(ngModel)]="editCustomerData.email" class="form-control form-control-sm">
+            </td>
+            <td>
+              <div class="d-flex gap-2">
+                <button *ngIf="editingCustomerId !== c.id" (click)="handleStartEdit(c)" class="btn btn-warning btn-sm">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button *ngIf="editingCustomerId !== c.id" (click)="handleDeleteCustomer(c)" class="btn btn-danger btn-sm">
+                  <i class="bi bi-trash"></i>
+                </button>
+                <button *ngIf="editingCustomerId === c.id" (click)="handleSaveEdit(c)" class="btn btn-success btn-sm">
+                  <i class="bi bi-check-lg"></i> Save
+                </button>
+                <button *ngIf="editingCustomerId === c.id" (click)="handleCancelEdit()" class="btn btn-secondary btn-sm">
+                  <i class="bi bi-x-lg"></i> Cancel
+                </button>
+              </div>
+            </td>
+            <td>
+              <button (click)="handleCustomerAccounts(c)" class="btn btn-success btn-sm" [disabled]="editingCustomerId === c.id">
+                <i class="bi bi-folder2-open"></i> Accounts
+              </button>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ng-container>
+  <ng-template #failureOrLading>
+    <ng-container *ngIf="errorMessage; else loading">
+      <div class="text-danger">
+        {{errorMessage}}
+      </div>
+    </ng-container>
+    <ng-template #loading>
+      Loading .....
+    </ng-template>
+  </ng-template>
+</div>

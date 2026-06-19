@@ -1,0 +1,53 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <i class="bi bi-bank2 brand-icon"></i>
+      <h2>E-Banking</h2>
+      <p>Connectez-vous à votre espace</p>
+    </div>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="handleLogin()" class="login-form">
+      <div class="form-group mb-3">
+        <label for="username">Username</label>
+        <div class="input-icon-wrapper">
+          <i class="bi bi-person-fill input-icon"></i>
+          <input 
+            type="text" 
+            id="username" 
+            formControlName="username" 
+            class="form-control" 
+            placeholder="Enter username"
+            required>
+        </div>
+      </div>
+      
+      <div class="form-group mb-4">
+        <label for="password">Password</label>
+        <div class="input-icon-wrapper">
+          <i class="bi bi-key-fill input-icon"></i>
+          <input 
+            type="password" 
+            id="password" 
+            formControlName="password" 
+            class="form-control" 
+            placeholder="Enter password"
+            required>
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-banner mb-3 animate__animated animate__headShake">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid || loading" class="btn btn-primary login-btn">
+        <span *ngIf="!loading">Sign In</span>
+        <span *ngIf="loading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+      </button>
+    </form>
+    
+    <div class="login-footer">
+      <p>Demo accounts: <strong>admin</strong> / admin (admin) or <strong>user</strong> / user (customer)</p>
+    </div>
+  </div>
+</div>
